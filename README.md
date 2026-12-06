@@ -49,21 +49,6 @@ python manage.py runserver
 
 Open <http://127.0.0.1:8000/> in a browser. Stop the server with `Ctrl+C`.
 
-## Run locally with SQLite
-
-For a local run without PostgreSQL, set temporary database overrides in the
-same PowerShell window before migrating and starting the server:
-
-```powershell
-$env:DATABASE_ENGINE = "django.db.backends.sqlite3"
-$env:DATABASE_NAME = "db.sqlite3"
-python manage.py migrate
-python manage.py runserver
-```
-
-These environment-variable overrides apply only to the current PowerShell
-session.
-
 ## Features and routes
 
 - `GET /` — view today's total and all logged food entries.
@@ -80,9 +65,8 @@ Run the app tests with:
 python manage.py test calorie_tracker
 ```
 
-Tests use Django's configured database settings. If using PostgreSQL, ensure
-the configured database user can create a test database, or use the SQLite
-overrides above in the same PowerShell window.
+Tests use Django's configured PostgreSQL database settings. Ensure the
+configured database user can create a test database.
 
 ## Security note
 
